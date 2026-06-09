@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(fairino_hardware_v3_9_5)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  add_compile_options(-Wall -Wextra -Wpedantic -fPIC -g -ggdb3)
+  # add_compile_options(-Wall -Wextra -Wpedantic -fPIC -g -ggdb3)
 endif()
 
 #set(CMAKE_BUILD_TYPE Debug)
@@ -66,6 +66,8 @@ $<INSTALL_INTERFACE:include/fairino_hardware>
 # 链接库时添加rpath参数
 target_link_libraries(ros2_cmd_server "-Wl,-rpath,$ORIGIN" ${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so.2.3.5)
 target_link_libraries(fairino_hardware "-Wl,-rpath,$ORIGIN" ${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so.2.3.5)
+target_link_libraries(ros2_cmd_server rt pthread)
+target_link_libraries(srv_test_client rt pthread)
 
 #add dependencies
 ament_target_dependencies(ros2_cmd_server rclcpp fairino_msgs)
@@ -122,7 +124,6 @@ SYMBOLIC)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
-  find_package(ament_cmake_gmock REQUIRED)
   find_package(hardware_interface REQUIRED)
   # the following line skips the linter which checks for copyrights
   # comment the line when a copyright and license is added to all source files

@@ -4,6 +4,8 @@
 #include "semaphore.h"
 #include "fcntl.h"
 
+#include <unistd.h>
+
 srv_test_node::srv_test_node(const std::string node_name):Node(node_name){
     using namespace std::chrono_literals;
     static int count = 0;

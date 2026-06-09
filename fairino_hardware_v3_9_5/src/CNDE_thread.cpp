@@ -1,5 +1,5 @@
 #include "fairino_hardware/CNDE_thread.hpp"
-#include <iostream>
+#include <unistd.h>
 #include "fairino_hardware/global_val_def.hpp"
 
 #define LOGGER_NAME "CNDE_state_thread"

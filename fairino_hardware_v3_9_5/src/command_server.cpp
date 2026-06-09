@@ -11,7 +11,7 @@ std::atomic<int> suberrcode;
 #define LOGGER_NAME "fairino_ros2_command_server"
 
 #ifdef CHN_VERSION
-char* msgout[] = {
+const char* msgout[] = {
     "ROS2指令服务器创建成功,准备连接机械臂",
     "fairino_hardware版本号:",
     "适配机械臂软件版本号:",
@@ -54,7 +54,7 @@ char* msgout[] = {
 #endif
 
 #ifdef ENG_VERSION
-char* msgout[] = {
+const char* msgout[] = {
     "ROS2 command server created,ready to connect robot",
     "fairino_hardware:",
     "Adapt to software version of robot:",
@@ -10824,12 +10824,12 @@ std::string robot_command_thread::GetAxleGenComCycleData(std::string para){
 
     uint8_t len = std::stoi(list.front());list.pop_front();
 
-    int cycleData[len];
+    std::vector<int> cycleData(len);
     for(int i = 0;i < len;i++){
         cycleData[i] = std::stoi(list.front());list.pop_front();
     }
     
-    int res = _ptr_robot->GetAxleGenComCycleData(len,cycleData);
+    int res = _ptr_robot->GetAxleGenComCycleData(len, cycleData.data());
     return std::string(std::to_string(res));
 }
 
